@@ -1,0 +1,125 @@
+[versions]
+kotlin                  = "2.0.20"
+agp                     = "8.5.2"
+compose-multiplatform   = "1.7.0"
+ktor                    = "3.0.0"
+sqldelight              = "2.0.2"
+serialization           = "1.7.3"
+coroutines              = "1.9.0"
+lifecycle               = "2.8.4"
+navigation              = "2.8.0-alpha10"
+exposed                 = "0.54.0"
+postgresql              = "42.7.3"
+hikari                  = "5.1.0"
+testcontainers          = "1.20.1"
+jwt                     = "4.4.0"
+datetime                = "0.6.1"
+
+[libraries]
+
+# ── Gradle plugin artifacts (used as classpath deps in build-logic) ──────────
+kotlin-gradlePlugin                 = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin",                         version.ref = "kotlin" }
+android-gradlePlugin                = { module = "com.android.tools.build:gradle",                                    version.ref = "agp" }
+compose-multiplatform-gradlePlugin  = { module = "org.jetbrains.compose:compose-gradle-plugin",                       version.ref = "compose-multiplatform" }
+kotlin-compose-gradlePlugin         = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin",               version.ref = "kotlin" }
+sqldelight-gradlePlugin             = { module = "app.cash.sqldelight:gradle-plugin",                                 version.ref = "sqldelight" }
+kotlin-serialization-gradlePlugin   = { module = "org.jetbrains.kotlin:kotlin-serialization",                         version.ref = "kotlin" }
+
+# ── KotlinX ──────────────────────────────────────────────────────────────────
+kotlinx-coroutines-core             = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core",                     version.ref = "coroutines" }
+kotlinx-coroutines-android          = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android",                  version.ref = "coroutines" }
+kotlinx-coroutines-test             = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test",                     version.ref = "coroutines" }
+kotlinx-serialization-json          = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json",                  version.ref = "serialization" }
+kotlinx-datetime                    = { module = "org.jetbrains.kotlinx:kotlinx-datetime",                             version.ref = "datetime" }
+
+# ── Compose Multiplatform ─────────────────────────────────────────────────────
+compose-runtime                     = { module = "org.jetbrains.compose.runtime:runtime",                             version.ref = "compose-multiplatform" }
+compose-foundation                  = { module = "org.jetbrains.compose.foundation:foundation",                       version.ref = "compose-multiplatform" }
+compose-material3                   = { module = "org.jetbrains.compose.material3:material3",                         version.ref = "compose-multiplatform" }
+compose-ui                          = { module = "org.jetbrains.compose.ui:ui",                                       version.ref = "compose-multiplatform" }
+compose-ui-tooling                  = { module = "org.jetbrains.compose.ui:ui-tooling",                               version.ref = "compose-multiplatform" }
+compose-components-resources        = { module = "org.jetbrains.compose.components:components-resources",             version.ref = "compose-multiplatform" }
+
+# ── Navigation ────────────────────────────────────────────────────────────────
+androidx-navigation-compose         = { module = "org.jetbrains.androidx.navigation:navigation-compose",              version.ref = "navigation" }
+
+# ── Lifecycle / ViewModel ─────────────────────────────────────────────────────
+androidx-lifecycle-viewmodel        = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel",              version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-compose= { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose",      version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose  = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose",        version.ref = "lifecycle" }
+
+# ── SQLDelight ────────────────────────────────────────────────────────────────
+sqldelight-runtime                  = { module = "app.cash.sqldelight:runtime",                                       version.ref = "sqldelight" }
+sqldelight-coroutines               = { module = "app.cash.sqldelight:coroutines-extensions",                         version.ref = "sqldelight" }
+sqldelight-driver-android           = { module = "app.cash.sqldelight:android-driver",                                version.ref = "sqldelight" }
+sqldelight-driver-native            = { module = "app.cash.sqldelight:native-driver",                                 version.ref = "sqldelight" }
+sqldelight-driver-sqlite            = { module = "app.cash.sqldelight:sqlite-driver",                                 version.ref = "sqldelight" }
+sqldelight-driver-web               = { module = "app.cash.sqldelight:web-worker-driver",                             version.ref = "sqldelight" }
+
+# ── Ktor server ───────────────────────────────────────────────────────────────
+ktor-server-core                    = { module = "io.ktor:ktor-server-core",                                          version.ref = "ktor" }
+ktor-server-netty                   = { module = "io.ktor:ktor-server-netty",                                         version.ref = "ktor" }
+ktor-server-content-negotiation     = { module = "io.ktor:ktor-server-content-negotiation",                           version.ref = "ktor" }
+ktor-server-auth                    = { module = "io.ktor:ktor-server-auth",                                          version.ref = "ktor" }
+ktor-server-auth-jwt                = { module = "io.ktor:ktor-server-auth-jwt",                                      version.ref = "ktor" }
+ktor-server-call-logging            = { module = "io.ktor:ktor-server-call-logging",                                  version.ref = "ktor" }
+ktor-server-tests                   = { module = "io.ktor:ktor-server-test-host",                                     version.ref = "ktor" }
+
+# ── Ktor client (app sync) ────────────────────────────────────────────────────
+ktor-client-core                    = { module = "io.ktor:ktor-client-core",                                          version.ref = "ktor" }
+ktor-client-content-negotiation     = { module = "io.ktor:ktor-client-content-negotiation",                           version.ref = "ktor" }
+ktor-client-android                 = { module = "io.ktor:ktor-client-android",                                       version.ref = "ktor" }
+ktor-client-darwin                  = { module = "io.ktor:ktor-client-darwin",                                        version.ref = "ktor" }
+ktor-client-okhttp                  = { module = "io.ktor:ktor-client-okhttp",                                        version.ref = "ktor" }
+ktor-serialization-json             = { module = "io.ktor:ktor-serialization-kotlinx-json",                           version.ref = "ktor" }
+
+# ── Server database ───────────────────────────────────────────────────────────
+exposed-core                        = { module = "org.jetbrains.exposed:exposed-core",                                version.ref = "exposed" }
+exposed-dao                         = { module = "org.jetbrains.exposed:exposed-dao",                                 version.ref = "exposed" }
+exposed-jdbc                        = { module = "org.jetbrains.exposed:exposed-jdbc",                                version.ref = "exposed" }
+exposed-json                        = { module = "org.jetbrains.exposed:exposed-json",                                version.ref = "exposed" }
+exposed-kotlin-datetime             = { module = "org.jetbrains.exposed:exposed-kotlin-datetime",                     version.ref = "exposed" }
+postgresql-jdbc                     = { module = "org.postgresql:postgresql",                                         version.ref = "postgresql" }
+hikari-cp                           = { module = "com.zaxxer:HikariCP",                                               version.ref = "hikari" }
+jwt-auth0                           = { module = "com.auth0:java-jwt",                                                version.ref = "jwt" }
+
+# ── Test ──────────────────────────────────────────────────────────────────────
+kotlin-test                         = { module = "org.jetbrains.kotlin:kotlin-test",                                  version.ref = "kotlin" }
+
+# ── Testcontainers ────────────────────────────────────────────────────────────
+testcontainers-core                 = { module = "org.testcontainers:testcontainers",                                 version.ref = "testcontainers" }
+testcontainers-postgresql           = { module = "org.testcontainers:postgresql",                                     version.ref = "testcontainers" }
+testcontainers-junit5               = { module = "org.testcontainers:junit-jupiter",                                  version.ref = "testcontainers" }
+
+[plugins]
+kotlin-multiplatform    = { id = "org.jetbrains.kotlin.multiplatform",          version.ref = "kotlin" }
+kotlin-jvm              = { id = "org.jetbrains.kotlin.jvm",                    version.ref = "kotlin" }
+kotlin-serialization    = { id = "org.jetbrains.kotlin.plugin.serialization",   version.ref = "kotlin" }
+kotlin-compose          = { id = "org.jetbrains.kotlin.plugin.compose",         version.ref = "kotlin" }
+android-library         = { id = "com.android.library",                         version.ref = "agp" }
+android-application     = { id = "com.android.application",                     version.ref = "agp" }
+compose-multiplatform   = { id = "org.jetbrains.compose",                       version.ref = "compose-multiplatform" }
+sqldelight              = { id = "app.cash.sqldelight",                         version.ref = "sqldelight" }
+
+[bundles]
+# Common KMP deps — applied in almost every commonMain
+kmp-common              = ["kotlinx-coroutines-core", "kotlinx-serialization-json"]
+
+# Ktor server stack
+ktor-server             = ["ktor-server-core", "ktor-server-netty", "ktor-server-content-negotiation", "ktor-serialization-json", "ktor-server-call-logging"]
+
+# Exposed + PostgreSQL + connection pool
+server-db               = ["exposed-core", "exposed-dao", "exposed-jdbc", "exposed-json", "exposed-kotlin-datetime", "postgresql-jdbc", "hikari-cp"]
+
+# SQLDelight runtime (driver added per platform)
+sqldelight-common       = ["sqldelight-runtime", "sqldelight-coroutines"]
+
+# Compose Multiplatform UI
+compose-ui              = ["compose-runtime", "compose-foundation", "compose-material3", "compose-ui"]
+
+# ViewModel + navigation
+app-arch                = ["androidx-lifecycle-viewmodel", "androidx-lifecycle-viewmodel-compose", "androidx-lifecycle-runtime-compose", "androidx-navigation-compose"]
+
+# Test
+test-common             = ["kotlin-test", "kotlinx-coroutines-test"]
+test-integration        = ["testcontainers-core", "testcontainers-postgresql", "testcontainers-junit5"]

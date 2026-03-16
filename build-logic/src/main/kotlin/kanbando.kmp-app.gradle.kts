@@ -1,0 +1,48 @@
+/**
+ * Convention plugin for Kotlin Multiplatform application modules (e.g. `composeApp`).
+ *
+ * Like kmp-library but uses com.android.application and adds Compose Multiplatform.
+ * Does NOT declare dependencies — each module declares its own via the version catalog.
+ */
+plugins {
+    id("org.jetbrains.kotlin.multiplatform")
+    id("com.android.application")
+    id("org.jetbrains.kotlin.plugin.serialization")
+    id("org.jetbrains.compose")
+    id("org.jetbrains.kotlin.plugin.compose")
+    id("app.cash.sqldelight")
+}
+
+kotlin {
+    androidTarget {
+        compilations.all {
+            kotlinOptions { jvmTarget = "17" }
+        }
+    }
+
+    // iOS
+    iosX64()
+    iosArm64()
+    iosSimulatorArm64()
+
+    // Desktop (JVM)
+    jvm("desktop")
+
+    // Web (Wasm — experimental)
+    wasmJs { browser() }
+}
+
+android {
+    compileSdk = 35
+    defaultConfig {
+        minSdk = 26
+        targetSdk = 35
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        compose = true
+    }
+}
