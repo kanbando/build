@@ -31,7 +31,17 @@ kotlin {
     // Web (Wasm — experimental)
     @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
     wasmJs {
-        browser()
+        browser {
+            testTask {
+                useKarma {
+                    // ChromeHeadlessNoSandbox is required for Docker/CI environments
+                    // where Chrome runs as root (no user namespace sandbox available).
+                    // CHROME_BIN env var can point to Chromium on platforms where
+                    // Google Chrome is unavailable (e.g. ARM64 Linux → chromium).
+                    useChromeHeadlessNoSandbox()
+                }
+            }
+        }
         binaries.executable()
     }
 }
