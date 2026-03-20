@@ -3,7 +3,7 @@ kotlin                  = "2.0.20"
 agp                     = "8.5.2"
 compose-multiplatform   = "1.7.0"
 ktor                    = "3.0.0"
-sqldelight              = "2.0.2"
+sqldelight              = "2.1.0"
 serialization           = "1.7.3"
 coroutines              = "1.9.0"
 lifecycle               = "2.8.4"
@@ -28,6 +28,7 @@ kotlin-serialization-gradlePlugin   = { module = "org.jetbrains.kotlin:kotlin-se
 # ── KotlinX ──────────────────────────────────────────────────────────────────
 kotlinx-coroutines-core             = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core",                     version.ref = "coroutines" }
 kotlinx-coroutines-android          = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android",                  version.ref = "coroutines" }
+kotlinx-coroutines-swing            = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing",                    version.ref = "coroutines" }
 kotlinx-coroutines-test             = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test",                     version.ref = "coroutines" }
 kotlinx-serialization-json          = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json",                  version.ref = "serialization" }
 kotlinx-datetime                    = { module = "org.jetbrains.kotlinx:kotlinx-datetime",                             version.ref = "datetime" }
@@ -55,6 +56,7 @@ sqldelight-driver-android           = { module = "app.cash.sqldelight:android-dr
 sqldelight-driver-native            = { module = "app.cash.sqldelight:native-driver",                                 version.ref = "sqldelight" }
 sqldelight-driver-sqlite            = { module = "app.cash.sqldelight:sqlite-driver",                                 version.ref = "sqldelight" }
 sqldelight-driver-web               = { module = "app.cash.sqldelight:web-worker-driver",                             version.ref = "sqldelight" }
+sqldelight-driver-wasm              = { module = "app.cash.sqldelight:web-worker-driver-wasm-js",                     version.ref = "sqldelight" }
 
 # ── Ktor server ───────────────────────────────────────────────────────────────
 ktor-server-core                    = { module = "io.ktor:ktor-server-core",                                          version.ref = "ktor" }

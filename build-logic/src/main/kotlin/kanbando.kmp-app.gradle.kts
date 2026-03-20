@@ -29,7 +29,11 @@ kotlin {
     jvm("desktop")
 
     // Web (Wasm — experimental)
-    wasmJs { browser() }
+    @OptIn(org.jetbrains.kotlin.gradle.ExperimentalWasmDsl::class)
+    wasmJs {
+        browser()
+        binaries.executable()
+    }
 }
 
 android {
