@@ -14,6 +14,8 @@ hikari                  = "5.1.0"
 testcontainers          = "1.20.1"
 jwt                     = "4.4.0"
 datetime                = "0.6.1"
+androidx-test           = "1.6.1"
+androidx-test-ext       = "1.2.1"
 
 [libraries]
 
@@ -87,6 +89,8 @@ jwt-auth0                           = { module = "com.auth0:java-jwt",          
 
 # ── Test ──────────────────────────────────────────────────────────────────────
 kotlin-test                         = { module = "org.jetbrains.kotlin:kotlin-test",                                  version.ref = "kotlin" }
+androidx-test-runner                = { module = "androidx.test:runner",                                              version.ref = "androidx-test" }
+androidx-test-ext-junit             = { module = "androidx.test.ext:junit",                                           version.ref = "androidx-test-ext" }
 
 # ── Testcontainers ────────────────────────────────────────────────────────────
 testcontainers-core                 = { module = "org.testcontainers:testcontainers",                                 version.ref = "testcontainers" }
